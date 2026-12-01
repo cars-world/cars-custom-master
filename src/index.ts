@@ -5,4 +5,4 @@
 // found in the LICENSE file in the root of this package.
 
 export { hello } from './cars-custom-master.ts';
-export { defaultPort, start } from './start.ts';
+export { defaultPort, customWorld, ready, start } from './start.ts';
