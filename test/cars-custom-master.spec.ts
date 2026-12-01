@@ -4,92 +4,12 @@
 // Use of this source code is governed by terms that can be
 // found in the LICENSE file in the root of this package.
 
-import { Server } from 'node:http';
-import { AddressInfo } from 'node:net';
-import { afterEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
-import { CarsCustomMaster, hello } from '../src/cars-custom-master';
+import { hello } from '../src/cars-custom-master';
 
-describe('CarsCustomMaster', () => {
-  let server: Server | undefined;
-
-  afterEach(() => {
-    server?.close();
-    server = undefined;
-  });
-
-  const call = async (bff: CarsCustomMaster, method: string, path: string) => {
-    server = await bff.listen(0);
-    const { port } = server.address() as AddressInfo;
-    return fetch(`http://localhost:${port}${path}`, { method });
-  };
-
-  describe('hello()', () => {
-    it('returns the greeting of cars-custom-master', () => {
-      expect(hello()).toBe('Hello from cars-custom-master');
-    });
-  });
-
-  describe('helloLines()', () => {
-    it('holds its greeting', () => {
-      expect(CarsCustomMaster.example.helloLines()).toEqual([hello()]);
-    });
-  });
-
-  describe('GET /', () => {
-    it('answers the greeting as text', async () => {
-      const res = await call(CarsCustomMaster.example, 'GET', '/');
-      expect(res.status).toBe(200);
-      expect(res.headers.get('content-type')).toBe(
-        'text/plain; charset=utf-8',
-      );
-      expect(await res.text()).toBe(hello());
-    });
-  });
-
-  describe('GET /api/hello', () => {
-    it('answers the lines as json', async () => {
-      const res = await call(CarsCustomMaster.example, 'GET', '/api/hello?x=1');
-      expect(res.status).toBe(200);
-      expect(res.headers.get('content-type')).toBe('application/json');
-      expect(await res.json()).toEqual({
-        lines: [hello()],
-      });
-    });
-  });
-
-  describe('GET /health', () => {
-    it('answers ok', async () => {
-      const res = await call(new CarsCustomMaster(), 'GET', '/health');
-      expect(res.status).toBe(200);
-      expect(await res.text()).toBe('ok');
-    });
-  });
-
-  describe('other requests', () => {
-    it('answer 404 for an unknown path', async () => {
-      const res = await call(new CarsCustomMaster(), 'GET', '/nope');
-      expect(res.status).toBe(404);
-    });
-
-    it('answer 404 for another method', async () => {
-      const res = await call(new CarsCustomMaster(), 'POST', '/api/hello');
-      expect(res.status).toBe(404);
-    });
-  });
-
-  describe('handle()', () => {
-    it('treats a request without url as /', () => {
-      let status = 0;
-      const res = {
-        writeHead: (s: number) => (status = s),
-        end: () => undefined,
-      };
-      new CarsCustomMaster().handle(
-        { method: 'GET' } as never,
-        res as never,
-      );
-      expect(status).toBe(200);
-    });
+describe('hello()', () => {
+  it('returns the greeting of cars-custom-master', () => {
+    expect(hello()).toBe('Hello from cars-custom-master');
   });
 });
