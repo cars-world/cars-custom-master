@@ -57,6 +57,11 @@ docker build --secret id=npmrc,src=$HOME/.npmrc .
 
 `GET /` antwortet dann mit `Hello from cars-custom-master`.
 
+Beim Start schreibt er die Beispielwelt `customWorld` in eine leere
+Datenbank: drei Hersteller mit je einem Katalog, acht Autos je Katalog, jeder Katalog in zwei Modelljahren.
+`GET /api/preview/catalogs` listet ihre 6 Kataloge,
+`GET /api/preview/catalogs/<id>/cars` die Autos eines Katalogs.
+
 ### Container
 
 Das Image in der Registry `crcars` bauen, getaggt mit der Version:

@@ -4,13 +4,28 @@
 // Use of this source code is governed by terms that can be
 // found in the LICENSE file in the root of this package.
 
-import { defaultPort, start as startMaster } from '@cars-world/cars-master';
+import {
+  defaultPort,
+  ready,
+  start as startMaster,
+  type WorldCfg,
+} from '@cars-world/cars-master';
 
 import { Server } from 'node:http';
 
 import { hello } from './cars-custom-master.ts';
 
-export { defaultPort };
+export { defaultPort, ready };
+
+/**
+ * The example world of the custom side: three manufacturers with one catalog each, every catalog in
+ * two model years, eight cars per catalog
+ */
+export const customWorld: WorldCfg = {
+  manufacturers: { count: 3, catalogsPerManufacturer: 1 },
+  catalogs: { carsPerCatalog: 8, revisions: { count: 1 } },
+  layers: { parts: false, cad: false, workshops: false },
+};
 
 /**
  * Starts the master of the custom side, where released catalogs are
@@ -31,5 +46,6 @@ export function start(
     log,
     name: 'cars-custom-master',
     greeting: hello(),
+    world: customWorld,
   });
 }
