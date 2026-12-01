@@ -17,8 +17,12 @@ Master of the custom side of the cars example app, where released catalogs are e
 ## Motivation
 
 - The custom side of the cars example app runs its own master, where released catalogs are edited further for customers
-- Later it holds all data of its side on `@rljson/server`; for now it
-  answers the hello world: `GET /`, `GET /api/hello` and `GET /health`
+- It instantiates `@cars-world/cars-master` with the name and the
+  greeting of its side; the master answers `GET /`, `GET /api/hello`,
+  `GET /health` and `POST /api/storage/check`
+- Without Azure it runs on SQLite and the local file system; in the
+  cluster on its own Azure SQL database and blob container
+  (`CARS_STORAGE=azure`, see `@cars-world/cars-master`)
 - It runs as a container in the stages `dev`, `test` and `prod`, also
   behind a proxy that serves it under a path and strips that prefix
 
@@ -38,7 +42,15 @@ Start the server:
 ```ts
 import { start } from '@cars-world/cars-custom-master';
 
-await start({ PORT: '3000' });
+await start({ PORT: '3000', CARS_STORAGE: 'dev', CARS_DATA_DIR: './data' });
+```
+
+Installing needs a token that may read `@cars-world/cars-master` from
+GitHub Packages, see its README. The image build gets it as the build
+secret `npmrc`:
+
+```bash
+docker build --secret id=npmrc,src=$HOME/.npmrc .
 ```
 
 `GET /` then answers `Hello from cars-custom-master`.
@@ -59,7 +71,7 @@ az acr build --registry crcars --image cars-custom-master:<version> .
 
 ## Limitations
 
-- Holds no data yet, only the greeting
+- Holds no data yet; only the storage check of `cars-master` writes
 
 ## Documentation
 
