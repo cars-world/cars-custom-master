@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- With `CARS_HUB=on`, the master also serves `@rljson/server` at
+  `/api/socket.io`, through the new `@cars-world/cars-master`; the
+  environment reaches it unchanged
 - Seed the example world `customWorld` of `@cars-world/cars-master` into
   an empty database: three manufacturers with one catalog each, eight cars per catalog; export `ready`
 - Instantiate `@cars-world/cars-master` from GitHub Packages with the name
